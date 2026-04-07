@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <title>{% block title %} Mercado | Estoque{% endblock%}</title>
+</head>
+<body class="fundo-gradiente">
+    <nav class="navbar">
+        <h3 class="nav-logo">🛒 Estoque Central</h3>
+        {% if not session.get('usuario') %}
+            <a href="javascript:void(0)" onclick="abrirModal()" class="link-item">🔑 Login</a>
+        {% else %}
+            <span class="link-item">Olá, {{ session['usuario']['nome'] }}</span>
+            <a href="/logout" class="link-item" style="color: #d32f2f;">Sair</a>
+        {% endif %}
+        <div class="nav-links">
+            <a href="{{ url_for('index') }}" class="link-item">📋 Ver Produtos</a>
+            <a href="{{ url_for('cadastro') }}">➕ Novo Produto</a>
+        </div>
+    </nav>
+    <div id="modalLogin" class="modal-overlay">
+        <div class="modal-card">
+            <span class="btn-fechar" onclick="fecharModal()">&times;</span>
+            <h3>Acesso ao Sistema</h3>
+            <p>Identifique-se para gerenciar o estoque.</p>
+        
+            <form action="/login" method="POST" class="form-estoque">
+                <div class="campo-grupo">
+                    <label>Seu Nome</label>
+                    <input type="text" name="nome" placeholder="Nome de usuário" required>
+                </div>
+                <div class="campo-grupo">
+                    <label>CPF (Apenas números)</label>
+                    <input type="text" name="cpf" maxlength="11" placeholder="00000000000" required>
+                </div>
+                <button type="submit" class="btn-salvar">Entrar</button>
+            </form>
+        </div>
+    </div>
+    <main class="container-principal">
+        {% block content %}
+        {% endblock%}
+    </main>
+
+    <footer class="rodape">
+        Controle de Estoque de Mercado - projeto integrador 2026
+    </footer>
+    <script>
+        function abrirModal() {
+            document.getElementById('modalLogin').style.display = 'block';
+        }
+
+        function fecharModal() {
+            document.getElementById('modalLogin').style.display = 'none';
+        }
+
+        // Fecha o modal se o usuário clicar fora da caixa branca
+        window.onclick = function(event) {
+            let modal = document.getElementById('modalLogin');
+            if (event.target == modal) {
+                fecharModal();
+            }
+        }
+    </script>
+</body>
+</html>

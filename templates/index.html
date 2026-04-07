@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block title %}Estoque Atual | Mercado{% endblock %}
+
+{% block content %}
+<main class="card-branco">
+    <div class="index-header">
+        <h2>📦 Controle de Inventário</h2>
+        
+        <form action="{{ url_for('index') }}" method="GET" class="form-busca">
+            <input type="text" name="search" placeholder="Pesquisar produto por nome..." value="{{ request.args.get('search', '') }}">
+            <button type="submit" class="btn-busca">🔍 Buscar</button>
+            {% if request.args.get('search') %}
+                <a href="{{ url_for('index') }}" class="btn-limpar">Limpar</a>
+            {% endif %}
+        </form>
+    </div>
+
+    <table class="tabela-estoque">
+        <thead>
+            <tr>
+                <th>Produto</th>
+                <th>Preço</th>
+                <th style="text-align: center;">Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for produto in produtos %}
+            <tr>
+                <td>
+                    <strong>{{ produto.nome }}</strong><br>
+                    <small style="color: #888;">Validade: {{ produto.data_validade }}</small>
+                </td>
+                <td>R$ {{ "%.2f"|format(produto.preco) }}</td>
+                <td class="acoes-celula">
+                    <a href="{{ url_for('detalhe', id=produto.id) }}" class="btn-acao view">👁️ Detalhes</a>
+                    
+                    <form action="{{ url_for('deletar', id=produto.id) }}" method="POST" style="display:inline;" onsubmit="return confirm('Tem certeza que deseja excluir este produto?')">
+                    {% if session.get('usuario') and session.get('usuario').cpf == '00000000000' %}
+                        <button type="submit" class="btn-acao delete">🗑️ Excluir</button>
+                    {% endif %}    
+                    </form>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="3" style="text-align: center; padding: 40px; color: #999;">
+                    Nenhum produto encontrado no estoque.
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</main>
+{% endblock %}

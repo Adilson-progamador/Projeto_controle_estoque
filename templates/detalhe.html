@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block title %}Detalhes: {{ produto.nome }}{% endblock %}
+
+{% block content %}
+<main class="card-branco" style="max-width: 600px;"> <div class="header-detalhe">
+        <a href="{{ url_for('index') }}" class="btn-voltar">⬅ Voltar</a>
+        <h2>Ficha do Produto</h2>
+    </div>
+
+    <section class="info-produto">
+        <div class="item-info">
+            <span class="label">Nome:</span>
+            <span class="valor">{{ produto.nome }}</span>
+        </div>
+
+        <div class="grid-detalhes">
+            <div class="item-info">
+                <span class="label">Data de Validade:</span>
+                <span class="valor">{{ produto.data_validade }}</span>
+            </div>
+            <div class="item-info">
+                <span class="label">Peso:</span>
+                <span class="valor">{{ produto.peso }} kg</span>
+            </div>
+        </div>
+
+        <div class="item-info preco-destaque">
+            <span class="label">Preço de Venda:</span>
+            <span class="valor">R$ {{ "%.2f"|format(produto.preco) }}</span>
+        </div>
+    </section>
+
+    <div class="acoes-detalhe">
+        <form action="{{ url_for('deletar', id=produto.id) }}" method="POST" onsubmit="return confirm('Excluir este produto permanentemente?')">
+            <button type="submit" class="btn-excluir-detalhe">Remover do Estoque</button>
+        </form>
+    </div>
+</main>
+{% endblock %}
